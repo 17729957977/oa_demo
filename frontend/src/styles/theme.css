@@ -1,0 +1,114 @@
+/* Tailwind v4 with @import for compatibility in this setup */
+@import "tailwindcss";
+
+:root {
+  /* Glassmorphism & Dark Theme Variables */
+  --primary: #22d3ee;
+  --primary-dark: #06b6d4;
+  --primary-light: #67e8f9;
+  --bg-dark: #0a1428;
+  --bg-darker: #050b18;
+  --card-bg: rgba(15, 23, 42, 0.75);
+  --card-bg-light: rgba(255, 255, 255, 0.06);
+  --border-light: rgba(148, 163, 184, 0.15);
+  --border-accent: rgba(103, 232, 249, 0.3);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --success: #22c55e;
+  --warning: #eab308;
+  --danger: #ef4444;
+  --glass-blur: blur(20px);
+}
+
+/* Glassmorphism Base */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 8px 32px -4px rgb(0 0 0 / 0.3),
+              0 0 0 1px rgb(255 255 255 / 0.05) inset;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 20px 40px -8px rgb(0 0 0 / 0.4),
+              0 0 0 1px rgb(103 232 249 / 0.2) inset;
+}
+
+/* Dark Theme Enhancements */
+body {
+  background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Naive UI Dark Theme Override */
+.n-layout {
+  background: transparent !important;
+}
+
+.n-card {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-light) !important;
+  backdrop-filter: var(--glass-blur);
+}
+
+/* Tailwind Utilities for Flow & UI */
+.flow-node {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
+  transition: all 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.flow-node:hover {
+  transform: scale(1.02);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.4);
+  border-color: var(--border-accent);
+}
+
+.panel {
+  background: var(--card-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-light);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px -4px rgb(0 0 0 / 0.3);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(103, 232, 249, 0.5);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-glass {
+  animation: fadeIn 0.3s ease-out forwards;
+}
